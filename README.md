@@ -81,3 +81,7 @@ creates when it starts.
 - Setup and the scan: `SETUP.md`
 
 See the Lab 13 handout on the course page for the milestones you show a TA.
+
+## Tool disclosure
+
+Tools and models used: Codex (GPT-5.6-Terra).
