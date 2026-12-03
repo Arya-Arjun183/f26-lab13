@@ -8,6 +8,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ReceiptsTest {
@@ -33,5 +34,12 @@ class ReceiptsTest {
         assertEquals("wr-1a2b3c4d.txt", fileName);
         assertEquals("Ana\nWean 5202\n",
                 new String(receipts.read(fileName), StandardCharsets.UTF_8));
+    }
+
+    @Test
+    void doesNotReadOutsideItsDirectory() throws Exception {
+        Receipts receipts = new Receipts(tmp.resolve("receipts").toString());
+
+        assertThrows(java.io.IOException.class, () -> receipts.read("../outside.txt"));
     }
 }
